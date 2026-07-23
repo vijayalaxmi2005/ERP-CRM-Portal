@@ -1,0 +1,93 @@
+{
+  "info": {
+    "name": "NexusERP API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "nexus-erp-collection"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api", "type": "string" },
+    { "key": "token", "value": "", "type": "string" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@erp.com\",\n  \"password\": \"admin123\"\n}" }
+          }
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register",
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"New User\",\n  \"email\": \"new@erp.com\",\n  \"password\": \"pass123\",\n  \"role\": \"sales\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        { "name": "List", "request": { "method": "GET", "url": "{{baseUrl}}/customers?page=1&q=&type=&status=" } },
+        { "name": "Create", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/customers", "body": { "mode": "raw", "raw": "{\n  \"name\": \"Raj\",\n  \"businessName\": \"Raj Traders\",\n  \"phone\": \"9999999999\",\n  \"email\": \"raj@test.com\",\n  \"type\": \"wholesale\",\n  \"status\": \"lead\"\n}" } } },
+        { "name": "Update", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/customers/1", "body": { "mode": "raw", "raw": "{ \"status\": \"active\" }" } } },
+        { "name": "Delete", "request": { "method": "DELETE", "url": "{{baseUrl}}/customers/1" } }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        { "name": "List", "request": { "method": "GET", "url": "{{baseUrl}}/products?page=1&q=&category=" } },
+        { "name": "Create", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/products", "body": { "mode": "raw", "raw": "{\n  \"name\": \"New Product\",\n  \"sku\": \"SKU-9999\",\n  \"category\": \"Electronics\",\n  \"price\": 999,\n  \"stock\": 100,\n  \"minStock\": 10,\n  \"warehouse\": \"Main Warehouse\"\n}" } } },
+        { "name": "Update", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/products/1", "body": { "mode": "raw", "raw": "{ \"price\": 1099 }" } } },
+        { "name": "Delete", "request": { "method": "DELETE", "url": "{{baseUrl}}/products/1" } }
+      ]
+    },
+    {
+      "name": "Inventory",
+      "item": [
+        { "name": "List Movements", "request": { "method": "GET", "url": "{{baseUrl}}/movements" } },
+        { "name": "Create Movement", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/movements", "body": { "mode": "raw", "raw": "{\n  \"productId\": \"p1\",\n  \"type\": \"in\",\n  \"quantity\": 50,\n  \"reason\": \"Purchase\"\n}" } } }
+      ]
+    },
+    {
+      "name": "Sales Challans",
+      "item": [
+        { "name": "List", "request": { "method": "GET", "url": "{{baseUrl}}/challans?status=" } },
+        { "name": "Create", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/challans", "body": { "mode": "raw", "raw": "{\n  \"customerId\": \"c1\",\n  \"items\": [{ \"productId\": \"p1\", \"quantity\": 2 }],\n  \"taxRate\": 18,\n  \"discount\": 0,\n  \"status\": \"draft\"\n}" } } },
+        { "name": "Confirm", "request": { "method": "POST", "url": "{{baseUrl}}/challans/1/confirm" } },
+        { "name": "Cancel", "request": { "method": "POST", "url": "{{baseUrl}}/challans/1/cancel" } },
+        { "name": "Delete", "request": { "method": "DELETE", "url": "{{baseUrl}}/challans/1" } }
+      ]
+    },
+    {
+      "name": "Invoices",
+      "item": [
+        { "name": "List", "request": { "method": "GET", "url": "{{baseUrl}}/invoices?paid=" } },
+        { "name": "Generate from Challan", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/invoices", "body": { "mode": "raw", "raw": "{ \"challanId\": \"ch1\" }" } } },
+        { "name": "Mark Paid", "request": { "method": "POST", "url": "{{baseUrl}}/invoices/1/pay" } }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        { "name": "Sales Report", "request": { "method": "GET", "url": "{{baseUrl}}/reports/sales" } },
+        { "name": "Customer Report", "request": { "method": "GET", "url": "{{baseUrl}}/reports/customers" } },
+        { "name": "Inventory Report", "request": { "method": "GET", "url": "{{baseUrl}}/reports/inventory" } },
+        { "name": "Revenue Report", "request": { "method": "GET", "url": "{{baseUrl}}/reports/revenue" } },
+        { "name": "Stock Report", "request": { "method": "GET", "url": "{{baseUrl}}/reports/stock" } }
+      ]
+    }
+  ]
+}
